@@ -1,0 +1,13 @@
+= Update Java version
+
+In the first Java modernization example, we'll migrate from a Spring Boot application written in Java 17 to Java 25.
+
+From the Welcome tab, click on _Open_ link and open the `test-containers-spring-boot` folder present in this directory.
+
+== Java Version Migration 
+
+With the project opened in the IDE, it is time to start the migration to a newer Java version.
+
+image::projectopen.png[]
+
+In prompt 

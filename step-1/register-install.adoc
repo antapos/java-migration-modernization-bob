@@ -1,0 +1,42 @@
+= Setup
+
+Before starting the workshop, you need to download IBM Bob if not done previously and register for a free trial to get some coins.
+
+== Registering
+
+Go to https://bob.ibm.com/ and click on the *Download* button.
+
+Then you'll see a page to select downloading _Bob IDE_ or _Bob Shell_, choose Bob IDE (it is enabled by default) and then click to download it for your platform:
+
+image::download.png[]
+
+When the downloading process starts, go back to the previous page and push the *Get free trial* button.
+
+image::home.png[]
+
+If you already have an IBM account, you can _Log in_ from there, if not, register either using your Google account or filling the form:
+
+image::register.png[]
+
+== Installing IBM Bob
+
+After the registration process, you have 40 coins available to start using the IBM Bob.
+
+Then, install the IBM Bob by double clicking the file downloaded in the previous step.
+This might change depending on your system.
+
+Then find the IBM Bob logo and click it to open Bob:
+
+image::program.png[]
+
+== Login
+
+With IBM Bob opened, log in to Bob using the _Log in to Bob_ button.
+
+image::notlogin.png[]
+
+Accept Bob to open the credentials page in a web browser, and finally log in with the credentials.
+
+When logged, push to continue into IBM Bob and you should see the prompt window so you can start prompting LLMs through Bob.
+
+image::homebob.png[]
