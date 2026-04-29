@@ -1,0 +1,33 @@
+= Modernization EJBs To Quarkus
+
+So far, we've seen a migration between Java versions; in this example, we'll modernize a Java application that uses EJB to Quarkus.
+
+Quarkus doesn't support EJBs so Bob needs to adapt the code from EJBs, in this example a Remote EJBs.
+
+From the Welcome tab, click on _Open_ link and open the `modernization-ejb-stateless` folder present in this directory.
+
+== Modernizing a Remote Stateless EJB bean
+
+The opened project is an empty Quarkus project where Bob will modernize the EJB application stored at a GitHub repo.
+
+Run the following Prompt:
+
+```bash
+Can you convert the project stored at @https://github.com/lordofthejars/ejb-openliberty to Quarkus?
+```
+
+Bob reads the remote project and shows all the steps necessary to transform this project to Quarkus.
+
+After approving all changes, the local Quarkus project contains similar logic as the stateless EJB but without using EJBs.
+
+Modernaizing Stateless logic is easier, what about an Stateful Bean that has state?
+
+== Modernizing a Remote Stateful EJB bean
+
+Run the following command to execute the. modernization of a Stateful EJB.
+
+```
+Can you modernize the @https://github.com/lordofthejars/ejb-openliberty  application in branch stateful to Quarkus and use Redis to keep the state.
+```
+
+After approving all changes, the local Quarkus project contains similar logic as the stateless EJB but without using EJB and using Redis to store state in similar way as Stateful EJBs did.
