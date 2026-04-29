@@ -1,16 +1,16 @@
 = Update Java version
 
-In the first Java modernization example, we'll migrate from a Spring Boot application written in Java 17 to Java 25.
+In the first Java modernization example, we'll migrate a Spring Boot application from Java 17 to Java 25.
 
-From the Welcome tab, click on _Open_ link and open the `test-containers-spring-boot` folder present in this directory.
+From the Welcome tab, click on the _Open_ link and open the `test-containers-spring-boot` folder present in this directory.
 
 == Java Version Migration 
 
-With the project opened in the IDE, it is time to start the migration to a newer Java version.
+With the project open in the IDE, it is time to start migrating to a newer Java version.
 
 image::projectopen.png[]
 
-In Bob's prompt run the command to start the Java migration process:
+In Bob's prompt, run the command to start the Java migration process:
 
 ```
 /start_java_modernization
@@ -18,14 +18,14 @@ In Bob's prompt run the command to start the Java migration process:
 
 image::javamod.png[]
 
-First of all, Bob will ask you to approve reading the projrect to Plan the migration.
+First of all, Bob will ask you to approve reading the project to plan the migration.
 Click in _Analyze project_ button:
 
 image::analyze.png[]
 
-After some checks, such as if you have SDKMAN installed in your machine, IBM Bob will ask you if you want to replatform a Liberty application, or just a Java Upgrade.
+After some checks, such as whether you installed SDKMAN on your machine, IBM Bob will ask whether you want to replatform a Liberty application or perform a Java Upgrade.
 
-In this case selects _Java Upgrade_, *un-toggle*  the _Git flow_ button for this workshop to avoid having to deal with _Git flow_ , and then click _Proceed_ button:
+In this case selects _Java Upgrade_, *un-toggle* the _Git flow_ button for this workshop to avoid having to deal with _Git flow_ , and then click _Proceed_ button:
 
 image::javaupgrade.png[]
 
@@ -33,28 +33,28 @@ If you noticed, we have not set the target version yet, and this is the place wh
 
 image::targetjdk.png[]
 
-Select _Java 25_ and click on _Run Recipes_ button.
+Select _Java 25_ and click on the _Run Recipes_ button.
 
-So what's doing here IBM Bob is first downloading the migration recipies to local machine, create a branch and apply these changes locally.
+So what's going on here? IBM Bob first downloads the migration recipes to the local machine, creates a branch, and applies these changes locally.
 
-When this first step finishes, IBM Bob might notify you that some changes has been done in `pom.xml` and if you want to update the configuration. Click _Yes_ or _Always_.
+When this first step finishes, IBM Bob might notify you that some changes have been made to `pom.xml` and ask whether you want to update the configuration. Click _Yes_ or _Always_.
 
 image::updatepom.png[]
 
-After that, it comes the second step, use the LLM to verify that the recipies changes applied to the project are correct, compiles, and in case of an errors, provides a fix.
+After that, comes the second step: use the LLM to verify that the recipe changes applied to the project are correct, compile, and, if errors occur, provide a fix.
 
 Click _Proceed_ button.
 
-During this phase, IBM Bob will ask you to run several Maven commands check if all dependencies are correct, if the Java 25 supports them, or if not suggest and upgrade to them too.
+During this phase, IBM Bob will ask you to run several Maven commands, check that all dependencies are correct, and, if not, suggest an upgrade.
 
-Approve them, and _Save_ any change done in the project.
+Approve them, and _Save_ any changes made in the project.
 
-Follow the Bob conversation since you got the summary of the migration.
-It is important to notice how IBM Bob detected that if you move to Java 25, you would need to update the `javaassist` library too, and automatically applies the fix as you can see in the summary:
+Follow the Bob conversation since you received the migration summary.
+It is important to notice how IBM Bob detected that if you move to Java 25, you would need to update the `javaassist` library too, and automatically applies the fix, as you can see in the summary:
 
 image::summary.png[]
 
-So far, IBM Bob migration process changed the Java version and adapted the dependencies to work with the new Java version, but the code is still the same.
+So far, the IBM Bob migration process has updated the Java version and adjusted the dependencies to work with the new one, but the code remains the same.
 
 Then push the *Complete Subtask and Return* button.
 At this point, you will be requested to execute even more steps, this is fine, IBM Bob will then check if there is any warning in the build process, check if now there are deprecated classes or methods and change them to the new version, and also by the end of the process, it will ask you for the creation of unit tests too as the project has no unit tests.
@@ -62,18 +62,18 @@ You can decide to generate them or not, depending on the time left.
 
 In general, just read what IBM Bob is going to do and approve the process.
 
-IMPORTANT: If you see that after hitting the first time the *Complete Subtask and Return* button, Bob reminds thinking for long time, this is probably because of a misconfiguration with Git. Just push *Cancel*, and click then *Continue* and then Bob will skip the Git process.
+IMPORTANT: If you see that after hitting the *Complete Subtask and Return* button, Bob takes a long time to think, this is probably because of a misconfigured Git. Just push *Cancel*, click *Continue*, and then Bob will skip the Git process.
 
-After finishing, the whole process you should see that IBM Bob updated the Java version, a Mermaid flowchart with all the applied changes, and Bob ready to accept New Tasks.
+After finishing, you should see that IBM Bob updated the Java version, created a Mermaid flowchart with all the applied changes, and is ready to accept New Tasks.
 
 image::success.png[]
 
-This is fine, but this migration process just makes the project runnable on Java 25, but the code is not using all the new features added between Java 17 and java 25.
+This is fine, but the migration process makes the project runnable on Java 25; the code isn't using all the new features added between Java 17 and Java 25.
 
 IBM Bob is not rewriting the application as if it was developed with Java 25.
-And this is very important as *Modernize One Slice, Not the Whole Empire* is something you should always follow in these kind of projects.
+And this is very important as *Modernize One Slice, Not the Whole Empire* is something you should always follow in this kind of project.
 
-But of course, we can still improve the code with the new features using some prompts.
+We can still improve the code with the new features using some prompts.
 
 == Java Improvements
 
@@ -81,21 +81,21 @@ At this time, let's improve the Java code to use *text blocks*.
 
 === Text Blocks
 
-Let's ask Bob to scan the source code, finding possible code that could be replaced using https://javaevolved.github.io/language/text-blocks-for-multiline-strings.html[Text Blocks] instead of multi-line Strings.
+Let's ask Bob to scan the source code and identify possible code that could be replaced with https://javaevolved.github.io/language/text-blocks-for-multiline-strings.html[Text Blocks] instead of multi-line Strings.
 
-Push *Start New Task* button and put the following prompt:
+Push the *Start New Task* button and put the following prompt:
 
 ```
-Find Java Strings inplemented as multiliine, and replace them to text blocks
+Find Java Strings implemented as multi-line, and replace them with text blocks
 ```
 
-IBM Bob will find over all Java classes multi-line strings and convert them to text blocks.
+IBM Bob will find all Java classes with multi-line strings and convert them to text blocks.
 
-This works fine, the problem is that you will need to prompt IBM Bob with all the new features, and repeat the same for any other migration project.
+This works fine; the problem is that you will need to prompt IBM Bob about all the new features and repeat the same for any other migration project.
 
 To improve this workflow, IBM Bob implements https://agentskills.io/home[Agent Skills] to define custom workflows and knowledge.
 
-Let's create a very simple Skill to help us on these migration tasks.
+Let's create a very simple Skill to help us with these migration tasks.
 
 == Skills
 
@@ -104,10 +104,10 @@ To create skills, create the following directory structure in the root of the pr
 ```
 .bob/
 └── skills/
-    └── java-migration/
+ └── java-migration/
 ```
 
-`java-migration` folder is where you will place all skills files about Java Migration.
+The `java-migration` folder is where you will place all skills files about Java Migration.
 
 Inside this directory, create a `SKILL.md` file with the following content:
 
@@ -139,16 +139,16 @@ public class Person {
     public Person(String name, int age) {
         this.name = name;
         this.age = age;
-    }
+ }
 
     public String name() { return name; }
     public int age() { return age; }
 
-    @Override
+ @Override
     public boolean equals(Object obj) { /* boilerplate */ }
-    @Override
+ @Override
     public int hashCode() { /* boilerplate */ }
-    @Override
+ @Override
     public String toString() { /* boilerplate */ }
 }
 
@@ -157,12 +157,12 @@ public record Person(String name, int age) {
     // Compact constructor for validation
     public Person {
         if (age < 0) throw new IllegalArgumentException("Age cannot be negative");
-    }
+ }
 
     // Custom methods can be added
     public boolean isAdult() {
         return age >= 18;
-    }
+ }
 }
 ```
 
@@ -179,22 +179,22 @@ String sql = "SELECT hero FROM Hero hero " +
 
 // New: Text blocks (Java 15+)
 String sql = """
-             SELECT p.id, p.name, p.email,
-                    a.street, a.city, a.state
-             FROM person p
-             JOIN address a ON p.address_id = a.id
-             WHERE p.active = true
-             ORDER BY p.name
-             """;
+ SELECT p.id, p.name, p.email,
+ a.street, a.city, a.state
+ FROM person p
+ JOIN address a ON p.address_id = a.id
+ WHERE p.active = true
+ ORDER BY p.name
+ """;
 
 // With string interpolation methods
 String json = """
-              {
-                "name": "%s",
-                "age": %d,
-                "city": "%s"
-              }
-              """.formatted(name, age, city);
+ {
+ "name": "%s",
+ "age": %d,
+ "city": "%s"
+ }
+ """.formatted(name, age, city);
 ```
 
 ### Vars
@@ -232,7 +232,7 @@ To verify that Bob can read the Skill, run the following prompt:
 What skills do you have installed?
 ```
 
-And Bob will respond you with the Skill and with a summary of what the summary does.
+And Bob will respond to you with the Skill and a summary of what it does.
 
 image::skillinstalled.png[]
 
@@ -242,11 +242,11 @@ image::skillinstalled.png[]
 Now, run the following prompt:
 
 ```
-Can you upgrade current code to Java 25?
+Can you upgrade the current code to Java 25?
 ```
 
-Then Bob reads the Java Migration skill and apply all the strategies defined there to the current code:
+Then Bob reads the Java Migration skill and applies all the strategies defined there to the current code:
 
 image::skillsexec.png[]
 
-The great advantage of using Skills is that you can reuse them between team and between projects, and it is not necessary to constantly prompt the model, just one call and Bob will follow the flow defined in the Skills file.
+The great advantage of using Skills is that you can reuse them across teams and projects, and you don't need to prompt the model constantly; just one call, and Bob will follow the flow defined in the Skills file.

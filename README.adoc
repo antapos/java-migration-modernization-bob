@@ -1,18 +1,18 @@
 = Java Migration and Modernization Hands-on
 
-Welcome to this 1 hour IBM Bob Hands-on lab where we'll see an example of Java migration and another of Java Modernization.
+Welcome to this 1-hour IBM Bob Hands-on lab, where we'll see examples of Java migration and Java Modernization.
 
-In the first example, we'll migrate from Java 17 to Java 25 an application developed in Spring Boot.
+In the first example, we'll migrate an application developed with Spring Boot from Java 17 to Java 25.
 
-The second example, we'll modernize an EJB application that uses Stateless and Stateful EJBs to not use EJBs.
+In the second example, we'll modernize an EJB application that uses Stateless and Stateful EJBs to avoid using EJBs.
 
-To start with the hands-on, clone this repository to your local computer and start with the `step-1` folder instructions.
+To start with the hands-on, clone this repository to your local computer and follow the instructions in the `step-1` folder.
 
-* `step-1/README.adoc` contains the instructions to get started with IBM Bob, registration and download IBM Bob. If you have already an account and Bob installed, you can skip that.
+* `step-1/README.adoc` contains the instructions to get started with IBM Bob, registration, and downloading IBM Bob. If you already have an account and you installed Bob, you can skip that.
 
-* `step-2/README.adoc` contains the steps to migrate from Java 17 to Java 25, updating build script, dependencies, and improving the code to the new features, as well as an in troduction to Agent Skills.
+* `step-2/README.adoc` contains the steps to migrate from Java 17 to Java 25, updating the build script, dependencies, and improving the code to the new features, as well as an introduction to Agent Skills.
 
 * `step-3/README.adoc` contains the steps to migrate an EJB application to Quarkus.
 
-This is only a 1 hour introduction to get a good ground to migration and modernizartion of Java applications, but to go deep on this topic I recommend to read the following post: https://www.the-main-thread.com/p/java-agent-skills-kit where it takes what you've learned here and expands too a complex use case.
+This is only a 1-hour introduction to get a good grounding in migration and modernization of Java applications, but to go deep on this topic, I recommend reading the following post: https://www.the-main-thread.com/p/java-agent-skills-kit, which takes what you've learned here and expands on a complex use case.
 
