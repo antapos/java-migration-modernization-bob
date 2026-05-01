@@ -1,10 +1,16 @@
 package com.github.sparsick.testcontainerspringboot.hero.universum;
 
-import java.util.Objects;
-
+/**
+ * Form model for creating new heroes.
+ * Uses a traditional class structure for Spring MVC form binding compatibility.
+ */
 public class NewHeroModel {
 
     private Hero hero;
+
+    public NewHeroModel() {
+        // Default constructor required for Spring MVC form binding
+    }
 
     public Hero getHero() {
         return hero;
@@ -13,25 +19,6 @@ public class NewHeroModel {
     public void setHero(Hero hero) {
         this.hero = hero;
     }
-
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        NewHeroModel that = (NewHeroModel) o;
-        return Objects.equals(hero, that.hero);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(hero);
-    }
-
-    @Override
-    public String toString() {
-        return "NewHeroModel{" +
-                "newHero=" + hero +
-                '}';
-    }
 }
+
+// Made with Bob

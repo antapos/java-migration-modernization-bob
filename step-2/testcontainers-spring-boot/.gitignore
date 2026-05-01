@@ -29,3 +29,8 @@ HELP.md
 .vscode/
 
 *.retry
+
+### Docker ###
+.env
+docker-compose.override.yml
+*.log
