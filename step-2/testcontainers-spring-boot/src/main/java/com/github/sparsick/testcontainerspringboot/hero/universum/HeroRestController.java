@@ -16,11 +16,9 @@ public class HeroRestController {
 
     @GetMapping("heros")
     public Iterable<Hero> allHeros(String searchCriteria) {
-        if (searchCriteria == null || searchCriteria.equals("")) {
+        if (searchCriteria == null || searchCriteria.isBlank()) {
             return heroRepository.findAll();
-
         }
-
         return heroRepository.findHerosBySearchCriteria(searchCriteria);
     }
 
